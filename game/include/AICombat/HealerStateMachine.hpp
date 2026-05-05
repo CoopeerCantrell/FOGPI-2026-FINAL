@@ -51,6 +51,12 @@ namespace AICombat
         Canis::AudioAssetHandle hitSfxPath2 = { .path = "assets/audio/sfx/hit_2.ogg" };
         float hitSfxVolume = 1.0f;
         Canis::SceneAssetHandle deathEffectPrefab = { .path = "assets/prefabs/brawler_death_particles.scene" };
+        float projectileSpeed = 14.0f;
+        float projectileLifeTime = 4.0f;
+        float projectileHitImpulse = 6.0f;
+        Canis::Vector3 muzzleOffset = Canis::Vector3(0.0f, 0.15f, 1.0f);
+        Canis::SceneAssetHandle healPrefab = {};
+        std::string poolCode = "heal_bullet";
 
         explicit HealerStateMachine(Canis::Entity& _entity);
 
@@ -71,7 +77,9 @@ namespace AICombat
         float GetStateTime() const;
         float GetAttackRange() const;
         int GetCurrentHealth() const;
-
+        
+        Canis::Vector3 GetMuzzlePosition(const Canis::Transform& _transform) const;
+        void Fire(const Canis::Vector3& _position, const Canis::Vector3& _direction);
         void ResetHammerPose();
         void SetHammerSwing(float _normalized);
         void TakeDamage(int _damage);

@@ -1,0 +1,25 @@
+Environment:
+  ClearColor: [0.08, 0.1, 0.14, 1]
+Entities:
+  - Entity: 15693774085650664980
+    Name: bullet
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, 0]
+      rotation: [0, 0, 0]
+      scale: [5, 5, 5]
+      parent: 0
+      children:
+        []
+    Canis::SphereCollider:
+      active: true
+      radius: 0.5
+    Canis::Material:
+      color: [0.96862745, 0.83137256, 0.91764706, 0.39215687]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000102

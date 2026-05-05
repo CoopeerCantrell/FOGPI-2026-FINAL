@@ -4,6 +4,8 @@
 #include <Canis/AudioManager.hpp>
 #include <Canis/ConfigHelper.hpp>
 #include <Canis/Debug.hpp>
+#include <SuperPupUtilities/Bullet.hpp>
+#include <SuperPupUtilities/SimpleObjectPool.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -42,8 +44,14 @@ namespace AICombat
 
     void BlastTimeState::Enter()
     {
-        if (MageStateMachine* mageStatMachine = dynamic_cast<MageStateMachine*>(m_stateMachine))
+        if (MageStateMachine* mageStatMachine = dynamic_cast<MageStateMachine*>(m_stateMachine)){
             mageStatMachine->SetHammerSwing(0.0f);
+            Canis::Transform& transform = mageStatMachine->entity.GetComponent<Canis::Transform>();
+            Canis::Entity* target = mageStatMachine->FindClosestTarget();
+            Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
+            
+            mageStatMachine->Fire(mageStatMachine->GetMuzzlePosition(transform),toTarget);
+        }
     }
 
     void BlastTimeState::Update(float)
@@ -51,13 +59,25 @@ namespace AICombat
         MageStateMachine* mageStatMachine = dynamic_cast<MageStateMachine*>(m_stateMachine);
         if (mageStatMachine == nullptr)
             return;
-
-        if (Canis::Entity* target = mageStatMachine->FindClosestTarget())
+        Canis::Transform& transform = mageStatMachine->entity.GetComponent<Canis::Transform>();
+        
+        Canis::Entity* target = mageStatMachine->FindClosestTarget();
+        Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
+        
+        mageStatMachine->FaceTarget(*target);
+        
+        if (Canis::Entity* target = mageStatMachine->FindClosestTarget()){
             mageStatMachine->FaceTarget(*target);
-
+            Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
+            
+            
+        }
         const float duration = std::max(attackDuration, 0.001f);
         mageStatMachine->SetHammerSwing(mageStatMachine->GetStateTime() / duration);
+        if(duration == 0)
+            mageStatMachine->Fire(mageStatMachine->GetMuzzlePosition(transform), toTarget);
 
+        
         if (mageStatMachine->GetStateTime() < duration)
             return;
 
@@ -93,7 +113,14 @@ namespace AICombat
         REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, hitSfxPath2);
         REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, hitSfxVolume);
         REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, deathEffectPrefab);
+        REGISTER_PROPERTY(mageStateMachineConf,AICombat::MageStateMachine, projectileSpeed);
+        REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, projectileLifeTime);
+        REGISTER_PROPERTY(mageStateMachineConf,AICombat::MageStateMachine, projectileHitImpulse);
+        REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, muzzleOffset);
+        REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, magePrefab);
+        REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, poolCode);
 
+        
         DEFAULT_CONFIG_AND_REQUIRED(
             mageStateMachineConf,
             AICombat::MageStateMachine,
@@ -365,6 +392,43 @@ namespace AICombat
             spawnedTransform.position = spawnPosition;
             spawnedTransform.rotation = spawnRotation;
         }
+    }
+
+    Canis::Vector3 MageStateMachine::GetMuzzlePosition(const Canis::Transform& _transform) const
+    {
+        return _transform.GetGlobalPosition()
+            + (_transform.GetRight() * muzzleOffset.x)
+            + (_transform.GetUp() * muzzleOffset.y)
+            + (_transform.GetForward() * muzzleOffset.z);
+    }
+
+    void MageStateMachine::Fire(const Canis::Vector3& _position, const Canis::Vector3& _direction)
+    {
+        Debug::Log("in function");
+        const Canis::Vector3 flatDirection = glm::normalize(Canis::Vector3(_direction.x, 0.0f, _direction.z));
+        const float yaw = std::atan2(-flatDirection.x, -flatDirection.z);
+        const Canis::Vector3 rotation = Canis::Vector3(0.0f, yaw, 0.0f);
+
+        auto* pool = SuperPupUtilities::SimpleObjectPool::Instance;
+
+        if (pool == nullptr){
+            Debug::Log("pool is null");
+            return;
+        }
+        Canis::Entity* projectile = pool->Spawn("mage_bullet", _position, rotation);
+
+        if (projectile == nullptr){
+            Debug::Log("projectile is null");
+            return;
+        }
+        if (SuperPupUtilities::Bullet* bullet = projectile->GetScript<SuperPupUtilities::Bullet>())
+        {
+            bullet->speed = projectileSpeed*10.0f;
+            bullet->lifeTime = projectileLifeTime;
+            bullet->hitImpulse = projectileHitImpulse;
+            bullet->Launch();
+        }
+        Debug::Log("fired a shot");
     }
 
     bool MageStateMachine::IsAlive() const

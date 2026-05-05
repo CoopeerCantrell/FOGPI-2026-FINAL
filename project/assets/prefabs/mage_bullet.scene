@@ -23,3 +23,16 @@ Entities:
       color: [1, 1, 1, 1]
       ModelAsset:
         uuid: 17154083321347000102
+    SuperPupUtilities::Bullet:
+      damage: 1
+      speed: 5
+      lifeTime: 2
+      gravity: 0
+      destroyOnImpact: true
+      destroyEntityWhenDone: false
+      autoLaunch: false
+      collisionMask: 4294967295
+      hitImpulse: 0
+      targetTags:
+        - Red
+        - Blue

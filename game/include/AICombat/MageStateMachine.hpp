@@ -29,6 +29,7 @@ namespace AICombat
         float attackRange = 2.25f;
         float attackDuration = 0.75f;
         float attackDamageTime = 0.25f;
+        
 
         explicit BlastTimeState(SuperPupUtilities::StateMachine& _stateMachine);
         void Enter() override;
@@ -51,6 +52,13 @@ namespace AICombat
         Canis::AudioAssetHandle hitSfxPath2 = { .path = "assets/audio/sfx/hit_2.ogg" };
         float hitSfxVolume = 1.0f;
         Canis::SceneAssetHandle deathEffectPrefab = { .path = "assets/prefabs/brawler_death_particles.scene" };
+        float projectileSpeed = 14.0f;
+        float projectileLifeTime = 4.0f;
+        float projectileHitImpulse = 6.0f;
+        Canis::Vector3 muzzleOffset = Canis::Vector3(0.0f, 0.15f, 1.0f);
+        Canis::SceneAssetHandle magePrefab = {};
+        std::string poolCode = "mage_bullet";
+        
 
         explicit MageStateMachine(Canis::Entity& _entity);
 
@@ -72,6 +80,8 @@ namespace AICombat
         float GetAttackRange() const;
         int GetCurrentHealth() const;
 
+        Canis::Vector3 GetMuzzlePosition(const Canis::Transform& _transform) const;
+        void Fire(const Canis::Vector3& _position, const Canis::Vector3& _direction);
         void ResetHammerPose();
         void SetHammerSwing(float _normalized);
         void TakeDamage(int _damage);
@@ -80,6 +90,7 @@ namespace AICombat
     private:
         void PlayHitSfx();
         void SpawnDeathEffect();
+        
 
         int m_currentHealth = 0;
         float m_stateTime = 0.0f;
