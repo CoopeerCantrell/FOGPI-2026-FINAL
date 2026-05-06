@@ -1,5 +1,8 @@
 #include <AICombat/HealerBullet.hpp>
 #include <AICombat/HammerDamage.hpp>
+#include <AICombat/BrawlerStateMachine.hpp>
+#include <AICombat/MageStateMachine.hpp>
+#include <AICombat/HealerStateMachine.hpp>
 
 #include <Canis/App.hpp>
 #include <Canis/ConfigHelper.hpp>
@@ -11,11 +14,12 @@
 namespace AICombat
 {
     ScriptConf healBulletConf = {};
-    void RegisterPickupSpinnerScript(App& _app)
+    void RegisterHealerBulletScript(App& _app)
     {
 
         DEFAULT_CONFIG_AND_REQUIRED(healBulletConf, AICombat::HealerBullet, Transform);
         REGISTER_PROPERTY(healBulletConf, AICombat::HealerBullet, healPrefab);
+        REGISTER_PROPERTY(healBulletConf, AICombat::HealerBullet, healAmount);
 
         healBulletConf.DEFAULT_DRAW_INSPECTOR(AICombat::HealerBullet);
 
@@ -54,16 +58,22 @@ namespace AICombat
 
     void HealerBullet::CheckSensorEnter()
     {
-        if (!entity.HasComponents<BoxCollider,Rigidbody>())
+        //Debug::Log("sensor has been entered");
+        if (!entity.HasComponents<SphereCollider,Rigidbody>()){
+            //Debug::Log("does not have a box collider or rigidbody");
             return;
-        
-        for (Entity* other : entity.GetComponent<BoxCollider>().entered)
+        }
+        for (Entity* other : entity.GetComponent<SphereCollider>().entered)
         {
-            if (!other->active)
+            Debug::Log("should happen");
+            if (!other->active){
+                Debug::Log("something really should happen");
                 continue;
-
+            }
             if (other->HasScript<AICombat::HammerDamage>()) {
-                 std::vector<Canis::Entity*> loaded = entity.scene.Instantiate(healPrefab);
+                Debug::Log("zone should be real");
+                std::vector<Canis::Entity*> loaded = entity.scene.Instantiate(healPrefab);
+                Debug::Log("zone is real");
 
                 Canis::Entity* projectile = nullptr;
 
@@ -78,8 +88,27 @@ namespace AICombat
                         transform.rotation = entity.GetComponent<Transform>().GetGlobalRotation();
                     }
                 }
-
+                entity.Destroy();
                 break;
+            }
+            if(BrawlerStateMachine* targetStateMachine = other->GetScript<BrawlerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("brawler should heal");
+            }
+            if(MageStateMachine* targetStateMachine = other->GetScript<MageStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("mage should heal");
+            }
+            if(HealerStateMachine* targetStateMachine = other->GetScript<HealerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("healer should heal");
+                
             }
         }
     }

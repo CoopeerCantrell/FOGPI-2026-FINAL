@@ -12,6 +12,24 @@ Entities:
       parent: 0
       children:
         []
+    Canis::Rigidbody:
+      active: true
+      motionType: 2
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: true
+      isSensor: false
+      layer: 1
+      mask: 4294967286
+      allowSleeping: true
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
     Canis::SphereCollider:
       active: true
       radius: 0.5
@@ -23,6 +41,9 @@ Entities:
       color: [1, 1, 1, 1]
       ModelAsset:
         uuid: 17154083321347000102
+    AICombat::MageBullet:
+      damage: 5
+      targetTag: Red
     SuperPupUtilities::Bullet:
       damage: 1
       speed: 5
@@ -31,7 +52,7 @@ Entities:
       destroyOnImpact: true
       destroyEntityWhenDone: false
       autoLaunch: false
-      collisionMask: 4294967295
+      collisionMask: 4294967287
       hitImpulse: 0
       targetTags:
         - Red

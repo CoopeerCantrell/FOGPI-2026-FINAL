@@ -402,6 +402,13 @@ namespace AICombat
             spawnedTransform.rotation = spawnRotation;
         }
     }
+    void BrawlerStateMachine::Heal(int _amount){
+        const int healToApply = std::max(_amount, 0);
+        if (healToApply <= 0)
+            return;
+
+        m_currentHealth = std::max(0, m_currentHealth + healToApply);
+    }
 
     bool BrawlerStateMachine::IsAlive() const
     {

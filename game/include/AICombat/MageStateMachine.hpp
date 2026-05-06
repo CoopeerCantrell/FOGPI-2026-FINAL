@@ -57,7 +57,8 @@ namespace AICombat
         float projectileHitImpulse = 6.0f;
         Canis::Vector3 muzzleOffset = Canis::Vector3(0.0f, 0.15f, 1.0f);
         Canis::SceneAssetHandle magePrefab = {};
-        std::string poolCode = "mage_bullet";
+        std::string poolCode = "";
+        int m_currentHealth = 0;
         
 
         explicit MageStateMachine(Canis::Entity& _entity);
@@ -85,6 +86,7 @@ namespace AICombat
         void ResetHammerPose();
         void SetHammerSwing(float _normalized);
         void TakeDamage(int _damage);
+        void Heal(int _amount);
         bool IsAlive() const;
 
     private:
@@ -92,7 +94,7 @@ namespace AICombat
         void SpawnDeathEffect();
         
 
-        int m_currentHealth = 0;
+        
         float m_stateTime = 0.0f;
         Canis::Vector4 m_baseColor = Canis::Vector4(1.0f);
         bool m_hasBaseColor = false;

@@ -45,12 +45,14 @@ namespace AICombat
 
     void HealTimeState::Enter()
     {
+        
+
         if (HealerStateMachine* healerStatMachine = dynamic_cast<HealerStateMachine*>(m_stateMachine)){
             healerStatMachine->SetHammerSwing(0.0f);
             Canis::Transform& transform = healerStatMachine->entity.GetComponent<Canis::Transform>();
             Canis::Entity* target = healerStatMachine->FindClosestTarget();
             Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
-            healerStatMachine->Fire(healerStatMachine->GetMuzzlePosition(transform),toTarget);
+            healerStatMachine->Fire(transform.GetGlobalPosition(),toTarget - transform.GetGlobalPosition());
         }
     }
 
@@ -62,16 +64,17 @@ namespace AICombat
         Canis::Transform& transform = healerStatMachine->entity.GetComponent<Canis::Transform>();
         
         Canis::Entity* target = healerStatMachine->FindClosestTarget();
+        //Debug::Log("target %s", target->name.c_str());
         Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
-        healerStatMachine->FaceTarget(*target);
         
-        if (Canis::Entity* target = healerStatMachine->FindClosestTarget())
-            healerStatMachine->FaceTarget(*target);
+        
+        //if (Canis::Entity* target = healerStatMachine->FindClosestTarget())
+            
 
         const float duration = std::max(attackDuration, 0.001f);
         healerStatMachine->SetHammerSwing(healerStatMachine->GetStateTime() / duration);
         if(duration == 0)
-            healerStatMachine->Fire(healerStatMachine->GetMuzzlePosition(transform), toTarget);
+            healerStatMachine->Fire(healerStatMachine->GetMuzzlePosition(transform), toTarget - transform.GetGlobalPosition());
 
         if (healerStatMachine->GetStateTime() < duration)
             return;
@@ -387,6 +390,13 @@ namespace AICombat
             spawnedTransform.rotation = spawnRotation;
         }
     }
+    void HealerStateMachine::Heal(int _amount){
+        const int healToApply = std::max(_amount, 0);
+        if (healToApply <= 0)
+            return;
+
+        m_currentHealth = std::max(0, m_currentHealth + healToApply);
+    }
 
     Canis::Vector3 HealerStateMachine::GetMuzzlePosition(const Canis::Transform& _transform) const
     {
@@ -417,7 +427,7 @@ namespace AICombat
             {
                 Transform& transform = projectile->GetComponent<Transform>();
                 transform.position = _position;
-                transform.rotation = rotation;
+                //transform.rotation = rotation;
             }
         }
 
@@ -427,7 +437,8 @@ namespace AICombat
         }
         auto &bullet = projectile->GetComponent<Canis::Rigidbody>();
         
-        bullet.AddForce(Canis::Vector3(5.0f,10.0f,0.0f),Canis::Rigidbody3DForceMode::IMPULSE);
+        
+        bullet.AddForce(dir*20.0f,Canis::Rigidbody3DForceMode::IMPULSE);
         Debug::Log("healer applied force");
         
         Debug::Log("healer fired a shot");

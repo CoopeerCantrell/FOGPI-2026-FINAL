@@ -1,4 +1,6 @@
 #include <AICombat/MageStateMachine.hpp>
+#include <AICombat/BrawlerStateMachine.hpp>
+#include <AICombat/HealerStateMachine.hpp>
 
 #include <Canis/App.hpp>
 #include <Canis/AudioManager.hpp>
@@ -50,7 +52,7 @@ namespace AICombat
             Canis::Entity* target = mageStatMachine->FindClosestTarget();
             Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
             
-            mageStatMachine->Fire(mageStatMachine->GetMuzzlePosition(transform),toTarget);
+            mageStatMachine->Fire(mageStatMachine->GetMuzzlePosition(transform),toTarget-transform.GetGlobalPosition());
         }
     }
 
@@ -119,6 +121,7 @@ namespace AICombat
         REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, muzzleOffset);
         REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, magePrefab);
         REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, poolCode);
+        REGISTER_PROPERTY(mageStateMachineConf, AICombat::MageStateMachine, m_currentHealth);
 
         
         DEFAULT_CONFIG_AND_REQUIRED(
@@ -211,6 +214,16 @@ namespace AICombat
                 continue;
 
             if (const MageStateMachine* other = candidate->GetScript<MageStateMachine>())
+            {
+                if (!other->IsAlive())
+                    continue;
+            }
+            if (const HealerStateMachine* other = candidate->GetScript<HealerStateMachine>())
+            {
+                if (!other->IsAlive())
+                    continue;
+            }
+            if (const BrawlerStateMachine* other = candidate->GetScript<BrawlerStateMachine>())
             {
                 if (!other->IsAlive())
                     continue;
@@ -392,6 +405,13 @@ namespace AICombat
             spawnedTransform.position = spawnPosition;
             spawnedTransform.rotation = spawnRotation;
         }
+    }
+    void MageStateMachine::Heal(int _amount){
+        const int healToApply = std::max(_amount, 0);
+        if (healToApply <= 0)
+            return;
+
+        m_currentHealth = std::max(0, m_currentHealth + healToApply);
     }
 
     Canis::Vector3 MageStateMachine::GetMuzzlePosition(const Canis::Transform& _transform) const

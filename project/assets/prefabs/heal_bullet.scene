@@ -15,15 +15,15 @@ Entities:
     Canis::Rigidbody:
       active: true
       motionType: 2
-      mass: 1
+      mass: 2
       friction: 0.2
       restitution: 0
       linearDamping: 0.05
       angularDamping: 0.05
       useGravity: true
       isSensor: true
-      layer: 1
-      mask: 4294967295
+      layer: 4
+      mask: 4
       allowSleeping: true
       lockRotationX: false
       lockRotationY: false
@@ -41,3 +41,5 @@ Entities:
       color: [1, 1, 1, 1]
       ModelAsset:
         uuid: 17154083321347000102
+    AICombat::HealerBullet:
+      healPrefab: 14248806164580972391

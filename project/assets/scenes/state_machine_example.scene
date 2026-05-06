@@ -50,7 +50,7 @@ Entities:
       angularDamping: 0.05
       useGravity: false
       isSensor: true
-      layer: 1
+      layer: 4
       mask: 4294967295
       allowSleeping: false
       lockRotationX: false
@@ -965,12 +965,6 @@ Entities:
         - code: mage_bullet
           prefab: 16391132594464024709
           size: 10
-        - code: heal_bullet
-          prefab: 16883892283346080531
-          size: 6
-        - code: heal_zone
-          prefab: 14248806164580972391
-          size: 1
   - Entity: 13694790536137461124
     Name: Cube 2
     Tag: ""
@@ -995,7 +989,7 @@ Entities:
     Tag: Point
     Canis::Transform:
       active: true
-      position: [0, 2.7936292, 7.5295715]
+      position: [0, 13.9602165, 1.3941135]
       rotation: [0, -0, 0]
       scale: [1, 1, 1]
       parent: 0
@@ -1014,8 +1008,8 @@ Entities:
     Tag: Blue
     Canis::Transform:
       active: true
-      position: [-7.861793, 1, -0.53869915]
-      rotation: [3.1415927, -0, 0]
+      position: [-6.4630613, 1.2243049, -2.8809814]
+      rotation: [-3.1415908, -0, 0]
       scale: [1, 1, 1]
       parent: 0
       children:

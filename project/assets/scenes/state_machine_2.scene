@@ -1,0 +1,2138 @@
+Environment:
+  ClearColor: [0.08, 0.1, 0.14, 1]
+  SkyboxAsset:
+    uuid: 9041318343503679699
+  PostProcessAsset:
+    uuid: 1651863902076402666
+Entities:
+  - Entity: 920001
+    Name: Camera
+    Tag: MainCamera
+    Canis::Transform:
+      active: true
+      position: [0, 8, 13]
+      rotation: [-0.52, 0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        []
+    Canis::Camera:
+      primary: true
+      fovDegrees: 60
+      nearClip: 0.1
+      farClip: 300
+  - Entity: 920002
+    Name: Sun
+    Tag: ""
+    Canis::DirectionalLight:
+      enabled: true
+      color: [1, 0.97, 0.92, 1]
+      intensity: 4
+      direction: [-0.4, -1, -0.25]
+  - Entity: 920010
+    Name: Ground
+    Tag: Ground
+    Canis::Transform:
+      active: true
+      position: [0, -0.5, 0]
+      rotation: [0, 0, 0]
+      scale: [18, 1, 18]
+      parent: 0
+      children:
+        []
+    Canis::Rigidbody:
+      active: true
+      motionType: 0
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: true
+      layer: 4
+      mask: 4294967295
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.24, 0.28, 0.34, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.28, 0.34, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::HammerDamage:
+      owner: 0
+      sensorSize: [1, 1, 1]
+      damage: 10
+      targetTag: ""
+  - Entity: 920011
+    Name: Wall_North
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 1, -9]
+      rotation: [0, 0, 0]
+      scale: [18, 2, 0.5]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [0.16, 0.18, 0.23, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.16, 0.18, 0.23, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 920012
+    Name: Wall_South
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 1, 9]
+      rotation: [0, 0, 0]
+      scale: [18, 2, 0.5]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [0.16, 0.18, 0.23, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.16, 0.18, 0.23, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 920013
+    Name: Wall_West
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [-9, 1, 0]
+      rotation: [0, 0, 0]
+      scale: [0.5, 2, 18]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [0.16, 0.18, 0.23, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.16, 0.18, 0.23, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 920014
+    Name: Wall_East
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [9, 1, 0]
+      rotation: [0, 0, 0]
+      scale: [0.5, 2, 18]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [0.16, 0.18, 0.23, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.16, 0.18, 0.23, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 920100
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, 5.0801353]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 11979571633178964622
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 11979571633178964622
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 920101
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 11979571633178964622
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 11082956277201344329
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, -4.403135]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 15705847392675790607
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 15705847392675790607
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 15705847392675790607
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 11082956277201344329
+      children:
+        - 17872383258235524460
+  - Entity: 11979571633178964622
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 920100
+      children:
+        - 920101
+  - Entity: 17872383258235524460
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 15705847392675790607
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 3903913743640471459
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, 3.668481]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 67995928449422609
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 67995928449422609
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 67995928449422609
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 3903913743640471459
+      children:
+        - 4900575803103557686
+  - Entity: 4900575803103557686
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 67995928449422609
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 1526981969658523047
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, 2.2902067]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 14631776365818648926
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 14631776365818648926
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 14631776365818648926
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 1526981969658523047
+      children:
+        - 113828576442888124
+  - Entity: 2640354040788316655
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, -1.3282595]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 11180767741556164681
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 11180767741556164681
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
+  - Entity: 11180767741556164681
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 2640354040788316655
+      children:
+        - 12155734951020299021
+  - Entity: 12155734951020299021
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 11180767741556164681
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 113828576442888124
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 14631776365818648926
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 6769972196911105541
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, 0.93055725]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 563903636578400077
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 563903636578400077
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 563903636578400077
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 6769972196911105541
+      children:
+        - 11173123286156876110
+  - Entity: 7062593534833292964
+    Name: Red Healer
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [6.091099, 1, -3.9626946]
+      rotation: [-3.1415908, -0, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 13694790536137461124
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.93, 0.32, 0.3, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::HealerStateMachine:
+      targetTag: Point3
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 0
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0.5, 0.15, 1]
+      healPrefab: 16883892283346080531
+      poolCode: heal_bullet
+  - Entity: 11173123286156876110
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 563903636578400077
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 12897965847679045641
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, -0.4944477]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 6851052460709402443
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 6851052460709402443
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 6851052460709402443
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 12897965847679045641
+      children:
+        - 12360363171500873354
+  - Entity: 12360363171500873354
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 6851052460709402443
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 16051121594126487682
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, -1.9258462]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 11507513659115875619
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 11507513659115875619
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 13893405609929068331
+    Name: MagePool
+    Tag: ""
+    SuperPupUtilities::SimpleObjectPool:
+      logWarnings: true
+      pools:
+        - code: mage_bullet
+          prefab: 16391132594464024709
+          size: 15
+        - code: mage_bullet_red
+          prefab: 7122455841542145096
+          size: 15
+  - Entity: 13694790536137461124
+    Name: Cube 2
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.6210296, 1.1302279e-06, 5.4290073e-08]
+      rotation: [0, 0, 0]
+      scale: [0.5, 0.5, 0.5]
+      parent: 7062593534833292964
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 555668387771204668
+    Name: pooint
+    Tag: Point4
+    Canis::Transform:
+      active: true
+      position: [3.7763085, 13.9602165, 1.8003746]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 0]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 1599014995519568976
+    Name: Blue healer
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-6.4630613, 1.2243049, 3.0204744]
+      rotation: [-3.1415908, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 2369124206565771133
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.24, 0.58, 0.98, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::HealerStateMachine:
+      targetTag: Point
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 0
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0.5, 1, 1]
+      healPrefab: 16883892283346080531
+      poolCode: heal_bullet
+  - Entity: 2369124206565771133
+    Name: Cube
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.6913717, 0, 0]
+      rotation: [0, 0, 0]
+      scale: [0.5, 0.5, 0.5]
+      parent: 1599014995519568976
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 11507513659115875619
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 16051121594126487682
+      children:
+        - 17947006665210885697
+  - Entity: 17947006665210885697
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 11507513659115875619
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 13962226267574596027
+    Name: Blue Mage
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-4, 1, -3.1953206]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 5451574391598384239
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.6468803, 0.8014924, 0.9833887, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Red
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 5451574391598384239
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: ~
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 5451574391598384239
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.7310178, 0.18722522, 0]
+      rotation: [1.5707964, -0, 0]
+      scale: [1, 1, 1]
+      parent: 13962226267574596027
+      children:
+        - 15432225533980592401
+  - Entity: 15432225533980592401
+    Name: Blue Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, 0, -0.48331738]
+      rotation: [0, -0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 5451574391598384239
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 6851854513829102378
+    Name: Blue Mages
+    Tag: ""
+  - Entity: 15966456519636264574
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, 4.500083]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 10356406857762663167
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 10356406857762663167
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
+  - Entity: 10356406857762663167
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 15966456519636264574
+      children:
+        - 2808325143002286946
+  - Entity: 2808325143002286946
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 10356406857762663167
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 13283132621292443045
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, 2.9698734]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 13922530110842906786
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 13922530110842906786
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
+  - Entity: 13922530110842906786
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 13283132621292443045
+      children:
+        - 18293660394714161138
+  - Entity: 18293660394714161138
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 13922530110842906786
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 16416373620792076799
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, 1.547081]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 3178585959101119988
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 3178585959101119988
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
+  - Entity: 3178585959101119988
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 16416373620792076799
+      children:
+        - 11381217804005835446
+  - Entity: 11381217804005835446
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 3178585959101119988
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 14411575364903516551
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, 0.2650149]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 12903027261295488007
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 12903027261295488007
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
+  - Entity: 12903027261295488007
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 14411575364903516551
+      children:
+        - 12849928938940712030
+  - Entity: 12849928938940712030
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 12903027261295488007
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 11707093091600342184
+    Name: Red Mages
+    Tag: ""
+  - Entity: 14251386705919910569
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, -2.610271]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 9337101349782808758
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 9337101349782808758
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
+  - Entity: 9337101349782808758
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 14251386705919910569
+      children:
+        - 8276575560012513286
+  - Entity: 8276575560012513286
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 9337101349782808758
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 8844001163225351358
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, -4.053957]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 7632944173563665910
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 7632944173563665910
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
+  - Entity: 7632944173563665910
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 8844001163225351358
+      children:
+        - 10505343964313709295
+  - Entity: 10505343964313709295
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 7632944173563665910
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 9844337671374316341
+    Name: Red Mage
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [4, 1, -5.5283093]
+      rotation: [-3.1415908, -8.742277e-08, -3.1415908]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 5148737611111070545
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [1, 0.7523071, 0.74418604, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::MageStateMachine:
+      targetTag: Blue
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 5148737611111070545
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0, 0.15, 1]
+      magePrefab: 7122455841542145096
+      poolCode: mage_bullet
+      m_currentHealth: 0
+  - Entity: 5148737611111070545
+    Name: Right Hand Root
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.731, 0.18722522, 6.354746e-07]
+      rotation: [1.5707964, 0, 0]
+      scale: [1, 1, 1]
+      parent: 9844337671374316341
+      children:
+        - 18428776013905528636
+  - Entity: 18428776013905528636
+    Name: Red Hammer Handle
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0, -4.2252964e-08, -0.48331738]
+      rotation: [0, 0, 0]
+      scale: [0.24999192, 0.24999996, 1.1000001]
+      parent: 5148737611111070545
+      children:
+        []
+    Canis::Material:
+      color: [0.78, 0.9, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.78, 0.9, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 4759925584882360591
+    Name: Red Healer
+    Tag: Red
+    Canis::Transform:
+      active: true
+      position: [6.091099, 1, 4.1416345]
+      rotation: [-3.1415908, -0, 3.1415927]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 9186897053011621297
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 4
+      mask: 11
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.93, 0.32, 0.3, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.93, 0.32, 0.3, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::HealerStateMachine:
+      targetTag: Point4
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 0
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0.5, 0.15, 1]
+      healPrefab: 16883892283346080531
+      poolCode: heal_bullet
+  - Entity: 9186897053011621297
+    Name: Cube 2
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.6210296, 1.1302279e-06, 5.4290073e-08]
+      rotation: [0, 0, 0]
+      scale: [0.5, 0.5, 0.5]
+      parent: 4759925584882360591
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 8056214144436773166
+    Name: Blue healer
+    Tag: Blue
+    Canis::Transform:
+      active: true
+      position: [-6.4630613, 1.2243049, -2.8809814]
+      rotation: [-3.1415908, 0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 11663710609802271154
+    Canis::Rigidbody:
+      active: true
+      motionType: 1
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: false
+      layer: 2
+      mask: 21
+      allowSleeping: false
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
+    Canis::BoxCollider:
+      active: true
+      size: [1, 1, 1]
+    Canis::Material:
+      color: [0.24, 0.58, 0.98, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [0.24, 0.58, 0.98, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+    AICombat::HealerStateMachine:
+      targetTag: Point2
+      detectionRange: 20
+      bodyColliderSize: [1, 1, 1]
+      hammerRestDegrees: 140
+      hammerSwingDegrees: -120
+      attackRange: 2.25
+      attackDuration: 0.75
+      attackDamageTime: 0.25
+      maxHealth: 40
+      logStateChanges: true
+      hammerVisual: 0
+      hitSfxPath1:
+        uuid: 9101673412543458587
+        path: assets/audio/sfx/hit_1.ogg
+      hitSfxPath2:
+        uuid: 15814014518013310489
+        path: assets/audio/sfx/hit_2.ogg
+      hitSfxVolume: 1
+      deathEffectPrefab: 1932126691914227009
+      projectileSpeed: 5
+      projectileLifeTime: 4
+      projectileHitImpulse: 6
+      muzzleOffset: [0.5, 1, 1]
+      healPrefab: 16883892283346080531
+      poolCode: heal_bullet
+  - Entity: 11663710609802271154
+    Name: Cube
+    Tag: ""
+    Canis::Transform:
+      active: true
+      position: [0.6913717, 0, 0]
+      rotation: [0, 0, 0]
+      scale: [0.5, 0.5, 0.5]
+      parent: 8056214144436773166
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 1]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 2937690408646654546
+    Name: pooint
+    Tag: Point
+    Canis::Transform:
+      active: true
+      position: [-3.8152542, 13.9602165, 2.172398]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 0]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 6718671781203353400
+    Name: pooint
+    Tag: Point2
+    Canis::Transform:
+      active: true
+      position: [-3.8152542, 13.9602165, -2.2243018]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 0]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101
+  - Entity: 17732866318926787014
+    Name: pooint
+    Tag: Point3
+    Canis::Transform:
+      active: true
+      position: [3.7763085, 13.9602165, -2.884999]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 0]
+      MaterialAsset:
+        uuid: 17490362529814420531
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 17154083321347000101

@@ -1,6 +1,8 @@
 #include <AICombat/HammerDamage.hpp>
 
 #include <AICombat/BrawlerStateMachine.hpp>
+#include <AICombat/MageStateMachine.hpp>
+#include <AICombat/HealerStateMachine.hpp>
 
 #include <Canis/App.hpp>
 #include <Canis/ConfigHelper.hpp>
@@ -94,15 +96,36 @@ namespace AICombat
             if (other == nullptr || !other->active || other == owner || HasDamagedThisSwing(*other))
                 continue;
 
-            BrawlerStateMachine* targetStateMachine = other->GetScript<BrawlerStateMachine>();
-            if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
-                continue;
+            if(BrawlerStateMachine* targetStateMachine = other->GetScript<BrawlerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
 
-            if (other->tag != targetTag)
-                continue;
+                if (other->tag != targetTag)
+                    continue;
 
-            targetStateMachine->TakeDamage(damage);
-            m_hitTargetsThisSwing.push_back(other);
+                targetStateMachine->TakeDamage(damage);
+                m_hitTargetsThisSwing.push_back(other);
+            }
+            if(MageStateMachine* targetStateMachine = other->GetScript<MageStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+
+                if (other->tag != targetTag)
+                    continue;
+
+                targetStateMachine->TakeDamage(damage);
+                m_hitTargetsThisSwing.push_back(other);
+            }
+            if(HealerStateMachine* targetStateMachine = other->GetScript<HealerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+
+                if (other->tag != targetTag)
+                    continue;
+
+                targetStateMachine->TakeDamage(damage);
+                m_hitTargetsThisSwing.push_back(other);
+            }
         }
     }
 

@@ -13,6 +13,7 @@ namespace AICombat
         
         static constexpr const char* ScriptName = "AICombat::HealerBullet";
         Canis::SceneAssetHandle healPrefab = {};
+        int healAmount = 5;
         explicit HealerBullet(Canis::Entity& _entity) : Canis::ScriptableEntity(_entity) {}
 
         void Create() override;

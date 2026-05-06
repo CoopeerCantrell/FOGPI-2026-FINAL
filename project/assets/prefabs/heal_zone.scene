@@ -2,16 +2,34 @@ Environment:
   ClearColor: [0.08, 0.1, 0.14, 1]
 Entities:
   - Entity: 15693774085650664980
-    Name: bullet
+    Name: zone
     Tag: ""
     Canis::Transform:
       active: true
       position: [0, 0, 0]
       rotation: [0, 0, 0]
-      scale: [5, 5, 5]
+      scale: [3, 3, 3]
       parent: 0
       children:
         []
+    Canis::Rigidbody:
+      active: true
+      motionType: 2
+      mass: 1
+      friction: 0.2
+      restitution: 0
+      linearDamping: 0.05
+      angularDamping: 0.05
+      useGravity: false
+      isSensor: true
+      layer: 8
+      mask: 4294967281
+      allowSleeping: true
+      lockRotationX: false
+      lockRotationY: false
+      lockRotationZ: false
+      linearVelocity: [0, 0, 0]
+      angularVelocity: [0, 0, 0]
     Canis::SphereCollider:
       active: true
       radius: 0.5
@@ -23,3 +41,5 @@ Entities:
       color: [1, 1, 1, 1]
       ModelAsset:
         uuid: 17154083321347000102
+    AICombat::HealZone:
+      healAmount: 5

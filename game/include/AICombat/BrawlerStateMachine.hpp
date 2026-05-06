@@ -87,6 +87,7 @@ namespace AICombat
         void ResetHammerPose();
         void SetHammerSwing(float _normalized);
         void TakeDamage(int _damage);
+        void Heal(int _amount);
         bool IsAlive() const;
 
     private:
