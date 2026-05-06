@@ -92,6 +92,63 @@ namespace AICombat
             Debug::Log("zone should die");
             entity.Destroy();
         }
-        
+        for (Entity* other : entity.GetComponent<SphereCollider>().stayed)
+        {
+            Debug::Log("something entered the zone");
+            if (!other->active){
+                Debug::Log("zone really should happen");
+                continue;
+            }
+            if(BrawlerStateMachine* targetStateMachine = other->GetScript<BrawlerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("brawler should heal");
+            }
+            if(MageStateMachine* targetStateMachine = other->GetScript<MageStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("mage should heal");
+            }
+            if(HealerStateMachine* targetStateMachine = other->GetScript<HealerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("healer should heal");
+                
+            }
+            Debug::Log("zone should die");
+            entity.Destroy();
+        }
+        for (Entity* other : entity.GetComponent<SphereCollider>().exited)
+        {
+            Debug::Log("something entered the zone");
+            if (!other->active){
+                Debug::Log("zone really should happen");
+                continue;
+            }
+            if(BrawlerStateMachine* targetStateMachine = other->GetScript<BrawlerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("brawler should heal");
+            }
+            if(MageStateMachine* targetStateMachine = other->GetScript<MageStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("mage should heal");
+            }
+            if(HealerStateMachine* targetStateMachine = other->GetScript<HealerStateMachine>()){
+                if (targetStateMachine == nullptr || !targetStateMachine->IsAlive())
+                    continue;
+                targetStateMachine->Heal(healAmount);
+                Debug::Log("healer should heal");
+                
+            }
+            Debug::Log("zone should die");
+            entity.Destroy();
+        }
     }
 }

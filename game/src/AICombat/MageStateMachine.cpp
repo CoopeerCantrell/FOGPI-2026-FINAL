@@ -435,7 +435,7 @@ namespace AICombat
             Debug::Log("pool is null");
             return;
         }
-        Canis::Entity* projectile = pool->Spawn("mage_bullet", _position, rotation);
+        Canis::Entity* projectile = pool->Spawn(poolCode, _position, rotation);
 
         if (projectile == nullptr){
             Debug::Log("projectile is null");

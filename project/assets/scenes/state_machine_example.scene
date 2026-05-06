@@ -216,6 +216,7 @@ Entities:
       muzzleOffset: [0, 0.15, 1]
       magePrefab: ~
       poolCode: mage_bullet
+      m_currentHealth: 0
   - Entity: 920101
     Name: Blue Hammer Handle
     Tag: ""
@@ -585,7 +586,8 @@ Entities:
       projectileHitImpulse: 6
       muzzleOffset: [0, 0.15, 1]
       magePrefab: 16391132594464024709
-      poolCode: mage_bullet
+      poolCode: mage_bullet_red
+      m_currentHealth: 0
   - Entity: 11180767741556164681
     Name: Right Hand Root
     Tag: ""
@@ -964,6 +966,9 @@ Entities:
       pools:
         - code: mage_bullet
           prefab: 16391132594464024709
+          size: 10
+        - code: mage_bullet_red
+          prefab: 7122455841542145096
           size: 10
   - Entity: 13694790536137461124
     Name: Cube 2
