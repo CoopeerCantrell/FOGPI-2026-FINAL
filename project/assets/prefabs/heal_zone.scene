@@ -23,7 +23,7 @@ Entities:
       useGravity: false
       isSensor: true
       layer: 8
-      mask: 4294967281
+      mask: 4294967287
       allowSleeping: true
       lockRotationX: false
       lockRotationY: false

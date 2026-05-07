@@ -65,8 +65,11 @@ namespace AICombat
         
         Canis::Entity* target = healerStatMachine->FindClosestTarget();
         //Debug::Log("target %s", target->name.c_str());
+        if(target == nullptr)
+            return;
+        if(!target->HasComponent<Canis::Transform>())
+            return;
         Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
-        
         
         //if (Canis::Entity* target = healerStatMachine->FindClosestTarget())
             

@@ -64,6 +64,10 @@ namespace AICombat
         Canis::Transform& transform = mageStatMachine->entity.GetComponent<Canis::Transform>();
         
         Canis::Entity* target = mageStatMachine->FindClosestTarget();
+        if(target == nullptr)
+            return;
+        if(!target->HasComponent<Canis::Transform>())
+            return;
         Canis::Vector3 toTarget = target->GetComponent<Canis::Transform>().GetGlobalPosition();
         
         mageStatMachine->FaceTarget(*target);
